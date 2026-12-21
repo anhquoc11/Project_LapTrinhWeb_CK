@@ -1,4 +1,10 @@
 package pcshop.business.enums;
 
-public class OrderStatus {
+public enum OrderStatus {
+    PENDING,
+    CONFIRMED,
+    SHIPPING,
+    DELIVERED,
+    CANCELLED,
+    RETURNED
 }

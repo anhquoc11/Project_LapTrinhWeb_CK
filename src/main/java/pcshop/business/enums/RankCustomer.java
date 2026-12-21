@@ -1,4 +1,8 @@
 package pcshop.business.enums;
 
-public class RankCustomer {
+public enum RankCustomer {
+    BRONZE,
+    SILVER,
+    GOLD,
+    DIAMOND
 }
