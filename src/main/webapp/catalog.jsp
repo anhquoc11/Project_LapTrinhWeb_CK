@@ -1,20 +1,11 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danh sách sản phẩm - PC Shop</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/main.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/catalog.css">
-</head>
-<body>
-
+<c:set var="pageTitle" value="Danh sách sản phẩm - PC Shop" scope="request"/>
+<c:set var="extraCss" value="catalog.css" scope="request"/>
 <jsp:include page="/includes/header.jsp" />
 
-<main class="page-container">
+<div class="page-container">
     <div class="catalog-layout">
 
         <!-- Sidebar bộ lọc -->
@@ -150,9 +141,6 @@
         </section>
 
     </div>
-</main>
+</div>
 
 <jsp:include page="/includes/footer.jsp" />
-
-</body>
-</html>

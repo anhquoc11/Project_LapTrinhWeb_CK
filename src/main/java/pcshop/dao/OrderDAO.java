@@ -89,6 +89,23 @@ public class OrderDAO {
         };
     }
 
+    public void insert(Order order, EntityManager em) {
+        em.persist(order);
+    }
+
+    public List<Order> findByCustomerId(int customerId) {
+        EntityManager em = DBUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                            "SELECT o FROM Order o WHERE o.customerId = :customerId ORDER BY o.createdAt DESC",
+                            Order.class)
+                    .setParameter("customerId", customerId)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
     public long countAll() {
         EntityManager em = DBUtil.getEntityManager();
         try {

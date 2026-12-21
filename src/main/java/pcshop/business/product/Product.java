@@ -85,6 +85,17 @@ public abstract class Product {
         return activeVariant.getProductImages().get(0).getImageUrl();
     }
 
+    public double getPrice() {
+        ProductVariant activeVariant = getFirstActiveVariant();
+        if (activeVariant != null) {
+            return activeVariant.getPrice();
+        }
+        if (variants != null && !variants.isEmpty()) {
+            return variants.get(0).getPrice();
+        }
+        return 0.0;
+    }
+
     public int getId() {
         return id;
     }

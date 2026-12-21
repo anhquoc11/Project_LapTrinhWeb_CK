@@ -15,6 +15,9 @@ public class Customer extends User {
     @Column(name = "total_spent")
     private double totalSpent;
 
+    @Transient
+    private String address;
+
     public Customer() {
     }
 
@@ -39,5 +42,13 @@ public class Customer extends User {
 
     public void setTotalSpent(double totalSpent) {
         this.totalSpent = totalSpent;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 }

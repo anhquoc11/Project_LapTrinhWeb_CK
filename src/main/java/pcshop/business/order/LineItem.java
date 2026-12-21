@@ -1,6 +1,7 @@
 package pcshop.business.order;
 
 import jakarta.persistence.*;
+import pcshop.business.product.Product;
 
 @Entity
 @Table(name = "line_items")
@@ -19,7 +20,38 @@ public class LineItem {
     @JoinColumn(name = "order_id")
     private Order order;
 
+    @Transient
+    private Product product;
+
+    @Transient
+    private double unitPrice;
+
     public LineItem() {
+    }
+
+    public LineItem(Product product, int quantity) {
+        this.product = product;
+        this.quantity = quantity;
+        if (product != null) {
+            if (product.getFirstActiveVariant() != null) {
+                this.productVariantId = product.getFirstActiveVariant().getId();
+                this.unitPrice = product.getFirstActiveVariant().getPrice();
+            } else {
+                this.unitPrice = product.getPrice();
+            }
+        }
+    }
+
+    public LineItem(Product product, int productVariantId, double unitPrice, int quantity) {
+        this.product = product;
+        this.productVariantId = productVariantId;
+        this.unitPrice = unitPrice;
+        this.quantity = quantity;
+    }
+
+    public double getSubtotal() {
+        double price = unitPrice > 0 ? unitPrice : (product != null ? product.getPrice() : 0.0);
+        return price * quantity;
     }
 
     public int getId() {
@@ -52,5 +84,21 @@ public class LineItem {
 
     public void setOrder(Order order) {
         this.order = order;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
+    public double getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setUnitPrice(double unitPrice) {
+        this.unitPrice = unitPrice;
     }
 }

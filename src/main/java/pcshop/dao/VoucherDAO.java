@@ -66,6 +66,44 @@ public class VoucherDAO {
         }
     }
 
+    public Voucher findByCode(String code) {
+        if (code == null || code.isBlank()) return null;
+        EntityManager em = DBUtil.getEntityManager();
+        try {
+            List<Voucher> list = em.createQuery(
+                            "SELECT v FROM Voucher v WHERE UPPER(v.code) = :code", Voucher.class)
+                    .setParameter("code", code.trim().toUpperCase())
+                    .getResultList();
+            if (list.isEmpty()) return null;
+            Voucher v = list.get(0);
+            v.getRank().size();
+            if (v instanceof ProductVoucher pv) {
+                pv.getProducts().size();
+            } else if (v instanceof ShippingVoucher sv) {
+                sv.getApplicableProvinces().size();
+            }
+            return v;
+        } finally {
+            em.close();
+        }
+    }
+
+    public List<Voucher> findAllActive() {
+        EntityManager em = DBUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                            "SELECT v FROM Voucher v WHERE v.isActive = true ORDER BY v.id DESC",
+                            Voucher.class)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    public void update(Voucher voucher, EntityManager em) {
+        em.merge(voucher);
+    }
+
     public void update(Voucher voucher) {
         EntityManager em = DBUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();
