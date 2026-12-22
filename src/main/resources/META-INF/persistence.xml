@@ -8,13 +8,14 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <properties>
-            <!-- Kết nối PostgreSQL (cập nhật tên DB, user, password theo máy của bạn) -->
+            <!-- PostgreSQL Render -->
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/pcshop"/>
-            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
-            <property name="jakarta.persistence.jdbc.password" value="12345678"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:postgresql://dpg-dcclnps0916s7386n01g-a.oregon-postgres.render.com:5432/database_tdfi?sslmode=require"/>
+            <property name="jakarta.persistence.jdbc.user" value="database_tdfi_user"/>
+            <property name="jakarta.persistence.jdbc.password" value="j7H1Wj6w0iLcQJxAsqJGee5jSMQcvzNw"/>
 
-            <!-- Cấu hình Hibernate -->
+            <!-- Hibernate -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
             <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.show_sql" value="true"/>
