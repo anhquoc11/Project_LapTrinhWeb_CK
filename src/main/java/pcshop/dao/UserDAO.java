@@ -27,6 +27,72 @@ public class UserDAO {
         }
     }
 
+    public User findByEmail(String email) {
+        if (email == null || email.isBlank()) {
+            return null;
+        }
+        EntityManager em = DBUtil.getEntityManager();
+        try {
+            List<User> list = em.createQuery(
+                            "SELECT u FROM User u WHERE LOWER(u.email) = :email", User.class)
+                    .setParameter("email", email.trim().toLowerCase())
+                    .getResultList();
+            return list.isEmpty() ? null : list.get(0);
+        } finally {
+            em.close();
+        }
+    }
+
+    public boolean existsByEmail(String email) {
+        if (email == null || email.isBlank()) {
+            return false;
+        }
+        EntityManager em = DBUtil.getEntityManager();
+        try {
+            Long count = em.createQuery(
+                            "SELECT COUNT(u) FROM User u WHERE LOWER(u.email) = :email", Long.class)
+                    .setParameter("email", email.trim().toLowerCase())
+                    .getSingleResult();
+            return count != null && count > 0;
+        } finally {
+            em.close();
+        }
+    }
+
+    public void save(User user) {
+        EntityManager em = DBUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            em.persist(user);
+            tx.commit();
+        } catch (Exception e) {
+            if (tx.isActive()) tx.rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    public void updatePassword(int userId, String newPassword) {
+        EntityManager em = DBUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            User user = em.find(User.class, userId);
+            if (user != null) {
+                user.setPassword(newPassword);
+                em.merge(user);
+            }
+            tx.commit();
+        } catch (Exception e) {
+            if (tx.isActive()) tx.rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
     public void toggleActive(int userId) {
         EntityManager em = DBUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();

@@ -38,6 +38,7 @@
                     <a href="${pageContext.request.contextPath}/profile" class="btn btn-outline">
                         <c:out value="${sessionScope.user.fullName}"/>
                     </a>
+                    <a href="${pageContext.request.contextPath}/logout" class="btn btn-danger-soft">Đăng xuất</a>
                 </c:when>
                 <c:otherwise>
                     <a href="${pageContext.request.contextPath}/login" class="btn btn-outline">Đăng nhập</a>

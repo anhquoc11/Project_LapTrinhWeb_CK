@@ -14,4 +14,5 @@
     <a href="${pageContext.request.contextPath}/admin/vouchers"
        class="${param.active == 'vouchers' ? 'active' : ''}">Voucher</a>
     <a href="${pageContext.request.contextPath}/catalog" class="back-link">← Về trang bán hàng</a>
+    <a href="${pageContext.request.contextPath}/logout" class="back-link">Đăng xuất</a>
 </aside>

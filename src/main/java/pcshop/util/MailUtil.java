@@ -83,4 +83,41 @@ public class MailUtil {
             System.err.println("Lỗi gửi email xác nhận đơn hàng #" + orderId + ": " + e.getMessage());
         }
     }
+
+    /**
+     * Gửi mã OTP đặt lại mật khẩu
+     * @return true nếu gửi thành công, false nếu lỗi cấu hình SMTP / mạng
+     */
+    public static boolean sendPasswordResetCode(String toEmail, String fullName, String otpCode) {
+        if (toEmail == null || toEmail.trim().isEmpty()) {
+            return false;
+        }
+
+        String safeName = fullName == null ? "" : fullName
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;");
+
+        String subject = "[PCShop] Mã xác nhận đặt lại mật khẩu";
+        String body = "<div style='font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;'>"
+                + "<h2 style='color: #2563eb;'>Yêu cầu đặt lại mật khẩu</h2>"
+                + "<p>Xin chào <strong>" + safeName + "</strong>,</p>"
+                + "<p>Mã xác nhận đặt lại mật khẩu của bạn là:</p>"
+                + "<p style='font-size: 24px; font-weight: bold; letter-spacing: 6px; color: #0f172a; "
+                + "background: #f1f5f9; display: inline-block; padding: 10px 18px; border-radius: 8px;'>"
+                + otpCode + "</p>"
+                + "<p>Mã có hiệu lực trong <strong>10 phút</strong>. Nếu bạn không yêu cầu, hãy bỏ qua email này.</p>"
+                + "<hr style='border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;'/>"
+                + "<p style='font-size: 12px; color: #64748b;'>PCShop — Hệ thống linh kiện máy tính &amp; Build PC chính hãng.</p>"
+                + "</div>";
+
+        try {
+            sendMail(toEmail, subject, body, true);
+            System.out.println("Đã gửi mã đặt lại mật khẩu tới: " + toEmail);
+            return true;
+        } catch (MessagingException e) {
+            System.err.println("Lỗi gửi email đặt lại mật khẩu tới " + toEmail + ": " + e.getMessage());
+            return false;
+        }
+    }
 }
