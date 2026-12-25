@@ -1,56 +1,60 @@
 package pcshop.util;
 
-import jakarta.mail.*;
-import jakarta.mail.internet.InternetAddress;
-import jakarta.mail.internet.MimeMessage;
-
 import java.util.Properties;
+import jakarta.mail.*;
+import jakarta.mail.internet.*;
 
 public class MailUtil {
 
-    // Cấu hình tài khoản Gmail gửi đi (BẮT BUỘC dùng Mật khẩu ứng dụng - App Password 16 ký tự)
-    private static final String FROM_EMAIL = "your-shop-email@gmail.com";
-    private static final String APP_PASSWORD = "xxxx xxxx xxxx xxxx";
+    // Cấu hình tài khoản Gmail gửi đi (dùng App Password 16 ký tự)
+    private static final String FROM_EMAIL = "pcshop1.demo2026@gmail.com";
+    private static final String APP_PASSWORD = "mmzx plsr ekgo dgww";
 
     /**
-     * Gửi email xác nhận đặt hàng thành công (dùng Jakarta Mail / SMTP theo chuẩn Murach C14)
+     * Gửi email theo đúng 4 bước trong Slide 27–28 (Murach C14 - MailUtilGmail)
      */
-    public static void sendMail(String to, String subject, String body, boolean isHtml)
+    public static void sendMail(String to, String from,
+            String subject, String body, boolean bodyIsHTML)
             throws MessagingException {
 
-        // 1. Lấy đối tượng Session với cấu hình SMTP
+        // 1 - get a mail session
         Properties props = new Properties();
-        props.put("mail.transport.protocol", "smtp");
-        props.put("mail.smtp.host", "smtp.gmail.com");
-        props.put("mail.smtp.port", "587");
-        props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.ssl.trust", "smtp.gmail.com");
+        props.put("mail.transport.protocol", "smtps");
+        props.put("mail.smtps.host", "smtp.gmail.com");
+        props.put("mail.smtps.port", 465);
+        props.put("mail.smtps.auth", "true");
+        props.put("mail.smtps.quitwait", "false");
+        Session session = Session.getDefaultInstance(props);
+        session.setDebug(true);
 
-        Session session = Session.getInstance(props, new Authenticator() {
-            @Override
-            protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(FROM_EMAIL, APP_PASSWORD);
-            }
-        });
-
-        // 2. Tạo đối tượng Message (MimeMessage)
+        // 2 - create a message
         MimeMessage message = new MimeMessage(session);
         message.setSubject(subject, "UTF-8");
-        if (isHtml) {
+        if (bodyIsHTML) {
             message.setContent(body, "text/html; charset=UTF-8");
         } else {
             message.setText(body, "UTF-8");
         }
 
-        // 3. Đặt địa chỉ người gửi và người nhận
-        Address fromAddress = new InternetAddress(FROM_EMAIL);
+        // 3 - address the message
+        Address fromAddress = new InternetAddress(from);
         Address toAddress = new InternetAddress(to);
         message.setFrom(fromAddress);
         message.setRecipient(Message.RecipientType.TO, toAddress);
 
-        // 4. Gửi email thông qua Transport
-        Transport.send(message);
+        // 4 - send the message
+        Transport transport = session.getTransport();
+        transport.connect(FROM_EMAIL, APP_PASSWORD);
+        transport.sendMessage(message, message.getAllRecipients());
+        transport.close();
+    }
+
+    /**
+     * Hàm overload 4 tham số để tương thích với các chỗ gọi cũ (OrderService...)
+     */
+    public static void sendMail(String to, String subject, String body, boolean bodyIsHTML)
+            throws MessagingException {
+        sendMail(to, FROM_EMAIL, subject, body, bodyIsHTML);
     }
 
     /**
@@ -76,27 +80,26 @@ public class MailUtil {
                 + "</div>";
 
         try {
-            sendMail(toEmail, subject, body, true);
+            sendMail(toEmail, FROM_EMAIL, subject, body, true);
             System.out.println("Đã gửi email xác nhận đơn hàng #" + orderId + " tới: " + toEmail);
         } catch (MessagingException e) {
-            // Không ném lỗi để tránh làm rollback đơn hàng đã lưu thành công
             System.err.println("Lỗi gửi email xác nhận đơn hàng #" + orderId + ": " + e.getMessage());
         }
     }
 
     /**
      * Gửi mã OTP đặt lại mật khẩu
-     * @return true nếu gửi thành công, false nếu lỗi cấu hình SMTP / mạng
      */
     public static boolean sendPasswordResetCode(String toEmail, String fullName, String otpCode) {
         if (toEmail == null || toEmail.trim().isEmpty()) {
             return false;
         }
 
-        String safeName = fullName == null ? "" : fullName
-                .replace("&", "&amp;")
-                .replace("<", "&lt;")
-                .replace(">", "&gt;");
+        String safeName = fullName == null ? ""
+                : fullName
+                        .replace("&", "&amp;")
+                        .replace("<", "&lt;")
+                        .replace(">", "&gt;");
 
         String subject = "[PCShop] Mã xác nhận đặt lại mật khẩu";
         String body = "<div style='font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b;'>"
@@ -112,7 +115,7 @@ public class MailUtil {
                 + "</div>";
 
         try {
-            sendMail(toEmail, subject, body, true);
+            sendMail(toEmail, FROM_EMAIL, subject, body, true);
             System.out.println("Đã gửi mã đặt lại mật khẩu tới: " + toEmail);
             return true;
         } catch (MessagingException e) {
