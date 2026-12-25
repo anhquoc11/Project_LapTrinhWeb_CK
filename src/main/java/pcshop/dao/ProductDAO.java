@@ -162,6 +162,27 @@ public class ProductDAO {
         }
     }
 
+    public List<PCComponent> findAllActiveComponents() {
+        EntityManager em = DBUtil.getEntityManager();
+        try {
+            List<PCComponent> components = em.createQuery(
+                            "SELECT c FROM PCComponent c WHERE c.isActive = true ORDER BY c.componentType ASC, c.id DESC",
+                            PCComponent.class)
+                    .getResultList();
+            for (PCComponent c : components) {
+                if (c.getCategory() != null) {
+                    c.getCategory().getName();
+                }
+                for (ProductVariant v : c.getVariants()) {
+                    v.getProductImages().size();
+                }
+            }
+            return components;
+        } finally {
+            em.close();
+        }
+    }
+
     public void save(Product product) {
         EntityManager em = DBUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();

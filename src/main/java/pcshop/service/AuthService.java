@@ -142,6 +142,49 @@ public class AuthService {
         tokenDAO.markUsed(token.getId());
     }
 
+    public User updateProfile(int userId, String fullName, String phone) throws IllegalArgumentException {
+        if (fullName == null || fullName.isBlank()) {
+            throw new IllegalArgumentException("Vui lòng nhập họ và tên.");
+        }
+        String trimmedPhone = (phone != null) ? phone.trim() : "";
+        if (!trimmedPhone.isEmpty() && !trimmedPhone.matches("^[0-9+\\-\\s]{8,15}$")) {
+            throw new IllegalArgumentException("Số điện thoại không hợp lệ.");
+        }
+
+        User updated = userDAO.updateProfile(
+                userId,
+                fullName.trim(),
+                trimmedPhone.isEmpty() ? null : trimmedPhone
+        );
+        if (updated == null) {
+            throw new IllegalArgumentException("Không tìm thấy tài khoản.");
+        }
+        return updated;
+    }
+
+    public void changePassword(int userId, String currentPassword, String newPassword, String confirmPassword)
+            throws IllegalArgumentException {
+        if (currentPassword == null || currentPassword.isBlank()) {
+            throw new IllegalArgumentException("Vui lòng nhập mật khẩu hiện tại.");
+        }
+        if (newPassword == null || newPassword.length() < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException("Mật khẩu mới phải có ít nhất " + MIN_PASSWORD_LENGTH + " ký tự.");
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            throw new IllegalArgumentException("Mật khẩu xác nhận không khớp.");
+        }
+
+        User user = userDAO.findById(userId);
+        if (user == null) {
+            throw new IllegalArgumentException("Không tìm thấy tài khoản.");
+        }
+        if (!verifyPassword(currentPassword, user.getPassword())) {
+            throw new IllegalArgumentException("Mật khẩu hiện tại không đúng.");
+        }
+
+        userDAO.updatePassword(userId, hashPassword(newPassword));
+    }
+
     public String hashPassword(String rawPassword) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");

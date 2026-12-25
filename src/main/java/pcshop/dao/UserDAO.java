@@ -74,6 +74,27 @@ public class UserDAO {
         }
     }
 
+    public User updateProfile(int userId, String fullName, String phone) {
+        EntityManager em = DBUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            User user = em.find(User.class, userId);
+            if (user != null) {
+                user.setFullName(fullName);
+                user.setPhone(phone);
+                user = em.merge(user);
+            }
+            tx.commit();
+            return user;
+        } catch (Exception e) {
+            if (tx.isActive()) tx.rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
     public void updatePassword(int userId, String newPassword) {
         EntityManager em = DBUtil.getEntityManager();
         EntityTransaction tx = em.getTransaction();
