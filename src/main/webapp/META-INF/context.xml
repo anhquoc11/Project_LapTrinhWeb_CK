@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Context>
+    <Resource
+        name="jdbc/pcshop"
+        auth="Container"
+        type="javax.sql.DataSource"
+        factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+
+        driverClassName="org.postgresql.Driver"
+        url="jdbc:postgresql://dpg-dcclnps0916s7386n01g-a.oregon-postgres.render.com:5432/database_tdfi?sslmode=require"
+        username="database_tdfi_user"
+        password="j7H1Wj6w0iLcQJxAsqJGee5jSMQcvzNw"
+
+        maxActive="10"
+        maxIdle="5"
+        maxWait="10000"
+        initialSize="2"
+    />
+</Context>
