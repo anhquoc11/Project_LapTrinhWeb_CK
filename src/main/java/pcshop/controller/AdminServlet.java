@@ -1,8 +1,6 @@
 package pcshop.controller;
 
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -27,20 +25,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-@WebServlet(urlPatterns = {
-        "/admin",
-        "/admin/dashboard",
-        "/admin/categories",
-        "/admin/products",
-        "/admin/orders",
-        "/admin/users",
-        "/admin/vouchers"
-})
-@MultipartConfig(
-        fileSizeThreshold = 1024 * 1024,
-        maxFileSize = 1024 * 1024 * 10,
-        maxRequestSize = 1024 * 1024 * 25
-)
 public class AdminServlet extends HttpServlet {
 
     private final CategoryDAO categoryDAO = new CategoryDAO();

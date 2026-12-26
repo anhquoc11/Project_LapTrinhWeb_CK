@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -15,13 +16,12 @@
         <jsp:param name="active" value="vouchers" />
     </jsp:include>
 
-    <main class="admin-main">
-        <div class="admin-header">
-            <h1>Quản lý Voucher</h1>
-        </div>
+    <main>
+        <h1>Quản lý Voucher</h1>
+        <hr>
 
         <c:if test="${not empty errorMsg}">
-            <div class="alert-error"><c:out value="${errorMsg}" /></div>
+            <p class="alert-error"><c:out value="${errorMsg}" /></p>
         </c:if>
 
         <c:if test="${not empty editVoucher}">
@@ -165,7 +165,6 @@
                     </div>
                 </div>
 
-                <!-- Điều kiện ProductVoucher -->
                 <div id="productVoucherFields" class="form-grid">
                     <div class="form-group">
                         <label for="minOrderValue">Giá trị đơn tối thiểu (VNĐ)</label>
@@ -190,7 +189,6 @@
                     </div>
                 </div>
 
-                <!-- Điều kiện ShippingVoucher -->
                 <div id="shippingVoucherFields" class="form-grid" style="display:none;">
                     <div class="form-group full">
                         <label for="applicableProvinces">Tỉnh/Thành áp dụng (cách nhau bằng dấu phẩy)</label>
@@ -222,7 +220,9 @@
                 <tbody>
                     <c:choose>
                         <c:when test="${empty vouchers}">
-                            <tr><td colspan="9">Chưa có voucher nào.</td></tr>
+                            <tr>
+                                <td colspan="9">Chưa có voucher nào.</td>
+                            </tr>
                         </c:when>
                         <c:otherwise>
                             <c:forEach var="v" items="${vouchers}">
@@ -251,8 +251,7 @@
                                         </c:choose>
                                     </td>
                                     <td>
-                                        <a href="${pageContext.request.contextPath}/admin/vouchers?editVoucherId=${v.id}"
-                                           class="btn btn-outline btn-sm">Sửa</a>
+                                        <a href="${pageContext.request.contextPath}/admin/vouchers?editVoucherId=${v.id}" class="btn btn-outline btn-sm">Sửa</a>
                                         <form action="${pageContext.request.contextPath}/admin/vouchers" method="POST" class="inline-form">
                                             <input type="hidden" name="action" value="toggleVoucherActive">
                                             <input type="hidden" name="voucherId" value="${v.id}">
@@ -260,8 +259,7 @@
                                                 ${v.active ? 'Tắt' : 'Bật'}
                                             </button>
                                         </form>
-                                        <form action="${pageContext.request.contextPath}/admin/vouchers" method="POST"
-                                              class="inline-form" onsubmit="return confirm('Xóa voucher này?');">
+                                        <form action="${pageContext.request.contextPath}/admin/vouchers" method="POST" class="inline-form" onsubmit="return confirm('Xóa voucher này?');">
                                             <input type="hidden" name="action" value="deleteVoucher">
                                             <input type="hidden" name="voucherId" value="${v.id}">
                                             <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
@@ -283,6 +281,7 @@
         document.getElementById('productVoucherFields').style.display = (type === 'ProductVoucher') ? 'grid' : 'none';
         document.getElementById('shippingVoucherFields').style.display = (type === 'ShippingVoucher') ? 'grid' : 'none';
     }
+
     function toggleProductScope() {
         var forAll = document.getElementById('forAll').checked;
         document.getElementById('specificProductsBox').style.display = forAll ? 'none' : 'flex';

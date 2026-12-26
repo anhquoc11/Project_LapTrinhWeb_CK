@@ -22,4 +22,38 @@
         </jsp-property-group>
     </jsp-config>
 
+    <!-- Filter bảo vệ khu vực quản trị -->
+    <filter>
+        <filter-name>AdminFilter</filter-name>
+        <filter-class>pcshop.filter.AdminFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>AdminFilter</filter-name>
+        <url-pattern>/admin</url-pattern>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Điều phối các đường dẫn /admin/* về AdminServlet -->
+    <servlet>
+        <servlet-name>AdminServlet</servlet-name>
+        <servlet-class>pcshop.controller.AdminServlet</servlet-class>
+        <multipart-config>
+            <file-size-threshold>1048576</file-size-threshold>
+            <max-file-size>10485760</max-file-size>
+            <max-request-size>26214400</max-request-size>
+        </multipart-config>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AdminServlet</servlet-name>
+        <url-pattern>/admin</url-pattern>
+        <url-pattern>/admin/dashboard</url-pattern>
+        <url-pattern>/admin/categories</url-pattern>
+        <url-pattern>/admin/products</url-pattern>
+        <url-pattern>/admin/orders</url-pattern>
+        <url-pattern>/admin/users</url-pattern>
+        <url-pattern>/admin/vouchers</url-pattern>
+    </servlet-mapping>
+
 </web-app>

@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -15,13 +16,12 @@
         <jsp:param name="active" value="products" />
     </jsp:include>
 
-    <main class="admin-main">
-        <div class="admin-header">
-            <h1>Quản lý sản phẩm</h1>
-        </div>
+    <main>
+        <h1>Quản lý sản phẩm</h1>
+        <hr>
 
         <c:if test="${not empty errorMsg}">
-            <div class="alert-error"><c:out value="${errorMsg}" /></div>
+            <p class="alert-error"><c:out value="${errorMsg}" /></p>
         </c:if>
 
         <c:if test="${not empty editProduct}">
@@ -193,7 +193,6 @@
                     </div>
                 </div>
 
-                <!-- Thuộc tính PCComponent -->
                 <div id="pcComponentFields" class="form-grid">
                     <div class="form-group">
                         <label for="componentType">Loại linh kiện (CPU, GPU, RAM...)</label>
@@ -217,7 +216,6 @@
                     </div>
                 </div>
 
-                <!-- Thuộc tính Peripheral -->
                 <div id="peripheralFields" class="form-grid" style="display:none;">
                     <div class="form-group">
                         <label for="connectionType">Chuẩn kết nối</label>
@@ -276,6 +274,7 @@
             <h2>Thêm biến thể cho sản phẩm có sẵn</h2>
             <form action="${pageContext.request.contextPath}/admin/products" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="action" value="addVariant">
+
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="variantProductId">Chọn sản phẩm</label>
@@ -310,6 +309,7 @@
                         <input type="file" id="vImages" name="imageFiles" accept="image/*" multiple>
                     </div>
                 </div>
+
                 <button type="submit" class="btn">Thêm biến thể</button>
             </form>
         </section>
@@ -330,7 +330,9 @@
                 <tbody>
                     <c:choose>
                         <c:when test="${empty products}">
-                            <tr><td colspan="6">Chưa có sản phẩm nào.</td></tr>
+                            <tr>
+                                <td colspan="6">Chưa có sản phẩm nào.</td>
+                            </tr>
                         </c:when>
                         <c:otherwise>
                             <c:forEach var="p" items="${products}">
@@ -360,10 +362,8 @@
                                                         ${v.active ? 'Còn hàng' : 'Hết hàng'}
                                                     </span>
                                                     <span class="variant-actions">
-                                                        <a href="${pageContext.request.contextPath}/admin/products?editVariantId=${v.id}"
-                                                           class="btn btn-outline btn-sm">Sửa</a>
-                                                        <form action="${pageContext.request.contextPath}/admin/products" method="POST"
-                                                              class="inline-form" onsubmit="return confirm('Xóa biến thể này?');">
+                                                        <a href="${pageContext.request.contextPath}/admin/products?editVariantId=${v.id}" class="btn btn-outline btn-sm">Sửa</a>
+                                                        <form action="${pageContext.request.contextPath}/admin/products" method="POST" class="inline-form" onsubmit="return confirm('Xóa biến thể này?');">
                                                             <input type="hidden" name="action" value="deleteVariant">
                                                             <input type="hidden" name="variantId" value="${v.id}">
                                                             <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
@@ -375,12 +375,9 @@
                                     </td>
                                     <td>
                                         <div class="variant-actions">
-                                            <a href="${pageContext.request.contextPath}/product?id=${p.id}"
-                                               class="btn btn-outline btn-sm" target="_blank">Xem</a>
-                                            <a href="${pageContext.request.contextPath}/admin/products?editProductId=${p.id}"
-                                               class="btn btn-outline btn-sm">Sửa SP</a>
-                                            <form action="${pageContext.request.contextPath}/admin/products" method="POST"
-                                                  class="inline-form" onsubmit="return confirm('Xóa sản phẩm này?');">
+                                            <a href="${pageContext.request.contextPath}/product?id=${p.id}" class="btn btn-outline btn-sm" target="_blank">Xem</a>
+                                            <a href="${pageContext.request.contextPath}/admin/products?editProductId=${p.id}" class="btn btn-outline btn-sm">Sửa SP</a>
+                                            <form action="${pageContext.request.contextPath}/admin/products" method="POST" class="inline-form" onsubmit="return confirm('Xóa sản phẩm này?');">
                                                 <input type="hidden" name="action" value="deleteProduct">
                                                 <input type="hidden" name="id" value="${p.id}">
                                                 <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
