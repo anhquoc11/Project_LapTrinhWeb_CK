@@ -4,6 +4,7 @@ import pcshop.business.pcbuilder.CompatibilityResult;
 import pcshop.business.pcbuilder.UserPCConfig;
 import pcshop.business.product.PCComponent;
 import pcshop.dao.PCConfigDAO;
+import pcshop.dao.ProductDAO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,53 @@ import java.util.TreeSet;
 
 public class PCBuilderService {
 
+    private static final long COMPONENTS_CACHE_TTL_MS = 3L * 60L * 1000L; // 3 phút
+
+    public record ComponentCatalogSnapshot(
+            List<PCComponent> components,
+            List<String> componentTypes,
+            List<String> socketOptions,
+            List<String> ramTypeOptions,
+            List<String> formFactorOptions,
+            long expiresAt
+    ) {
+        boolean isValid() {
+            return System.currentTimeMillis() < expiresAt;
+        }
+    }
+
+    private static volatile ComponentCatalogSnapshot cachedSnapshot;
+    private static final Object SNAPSHOT_LOCK = new Object();
+
     private final PCConfigDAO pcConfigDAO = new PCConfigDAO();
+
+    public ComponentCatalogSnapshot getComponentSnapshot(ProductDAO productDAO) {
+        ComponentCatalogSnapshot snap = cachedSnapshot;
+        if (snap != null && snap.isValid()) {
+            return snap;
+        }
+        synchronized (SNAPSHOT_LOCK) {
+            snap = cachedSnapshot;
+            if (snap != null && snap.isValid()) {
+                return snap;
+            }
+            List<PCComponent> components = List.copyOf(productDAO.findAllActiveComponents());
+            snap = new ComponentCatalogSnapshot(
+                    components,
+                    List.copyOf(collectDistinctComponentTypes(components)),
+                    List.copyOf(collectDistinctSockets(components)),
+                    List.copyOf(collectDistinctRamTypes(components)),
+                    List.copyOf(collectDistinctFormFactors(components)),
+                    System.currentTimeMillis() + COMPONENTS_CACHE_TTL_MS
+            );
+            cachedSnapshot = snap;
+            return snap;
+        }
+    }
+
+    public static void clearComponentCache() {
+        cachedSnapshot = null;
+    }
 
     public UserPCConfig buildConfig(String configName, String socket, String ramType,
                                     String formFactor, int psuWattage) {
@@ -31,10 +78,15 @@ public class PCBuilderService {
 
     public UserPCConfig saveConfigForUser(int userId, String configName, String socket,
                                           String ramType, String formFactor, int psuWattage) {
-        UserPCConfig incoming = buildConfig(configName, socket, ramType, formFactor, psuWattage);
-        UserPCConfig existing = pcConfigDAO.findByUserId(userId);
+        return saveConfigForUser(userId, pcConfigDAO.findByUserId(userId),
+                configName, socket, ramType, formFactor, psuWattage);
+    }
 
-        if (existing != null) {
+    public UserPCConfig saveConfigForUser(int userId, UserPCConfig existing, String configName,
+                                          String socket, String ramType, String formFactor, int psuWattage) {
+        UserPCConfig incoming = buildConfig(configName, socket, ramType, formFactor, psuWattage);
+
+        if (existing != null && existing.getId() > 0 && existing.getUserId() == userId) {
             existing.setConfigName(incoming.getConfigName());
             existing.setSocket(incoming.getSocket());
             existing.setRamType(incoming.getRamType());

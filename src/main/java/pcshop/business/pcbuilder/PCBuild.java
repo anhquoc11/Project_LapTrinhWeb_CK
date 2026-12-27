@@ -7,20 +7,23 @@ import jakarta.persistence.*;
 public class PCBuild {
 
     @Id
-    @Column(name = "build_id", length = 30)
+    @Column(name = "build_id", length = 50)
     private String buildId;
 
-    @Column(name = "psu_brand", length = 50)
-    private String psuBrand;
+    @Column(name = "use_case", length = 100)
+    private String useCase;
 
-    @Column(name = "cabinet_brand", length = 50)
-    private String cabinetBrand;
+    @Column(name = "build_price_vnd")
+    private long buildPriceVnd;
 
-    @Column(name = "ram_brand", length = 50)
-    private String ramBrand;
+    @Column(name = "assembly_fee")
+    private long assemblyFee;
 
-    @Column(name = "cabinet_type", length = 50)
-    private String cabinetType;
+    @Column(name = "cpu_brand")
+    private String cpuBrand;
+
+    @Column(name = "cpu_model")
+    private String cpuModel;
 
     @Column(name = "cpu_cores")
     private int cpuCores;
@@ -28,82 +31,107 @@ public class PCBuild {
     @Column(name = "cpu_threads")
     private int cpuThreads;
 
-    @Column(name = "psu_wattage")
-    private int psuWattage;
-
-    @Column(name = "motherboard_chipset", length = 50)
-    private String motherboardChipset;
-
-    @Column(name = "storage_capacity_gb")
-    private int storageCapacityGb;
-
-    @Column(name = "ram_speed_mhz")
-    private int ramSpeedMhz;
-
-    @Column(name = "gpu_brand", length = 50)
+    @Column(name = "gpu_brand")
     private String gpuBrand;
 
-    @Column(name = "storage_type", length = 50)
-    private String storageType;
+    @Column(name = "gpu_model")
+    private String gpuModel;
 
-    @Column(name = "ram_type", length = 20)
-    private String ramType;
+    @Column(name = "motherboard_brand")
+    private String motherboardBrand;
 
-    @Column(name = "cooler_brand", length = 50)
-    private String coolerBrand;
+    @Column(name = "motherboard_chipset")
+    private String motherboardChipset;
 
-    @Column(name = "motherboard_model", length = 100)
+    @Column(name = "motherboard_model")
     private String motherboardModel;
 
-    @Column(name = "cooler_type", length = 50)
-    private String coolerType;
+    @Column(name = "ram_brand")
+    private String ramBrand;
 
-    @Column(name = "cpu_brand", length = 50)
-    private String cpuBrand;
-
-    @Column(name = "motherboard_brand", length = 50)
-    private String motherboardBrand;
+    @Column(name = "ram_type")
+    private String ramType;
 
     @Column(name = "ram_size_gb")
     private int ramSizeGb;
 
-    @Column(name = "gpu_model", length = 100)
-    private String gpuModel;
+    @Column(name = "ram_speed_mhz")
+    private int ramSpeedMhz;
 
-    @Column(name = "cpu_model", length = 100)
-    private String cpuModel;
+    @Column(name = "storage_type")
+    private String storageType;
+
+    @Column(name = "storage_capacity_gb")
+    private int storageCapacityGb;
+
+    @Column(name = "psu_brand")
+    private String psuBrand;
+
+    @Column(name = "psu_wattage")
+    private int psuWattage;
+
+    @Column(name = "cooler_brand")
+    private String coolerBrand;
+
+    @Column(name = "cooler_type")
+    private String coolerType;
+
+    @Column(name = "cabinet_brand")
+    private String cabinetBrand;
+
+    @Column(name = "cabinet_type")
+    private String cabinetType;
 
     @Column(name = "component_price_cpu")
-    private int componentPriceCpu;
+    private long componentPriceCpu;
 
     @Column(name = "component_price_motherboard")
-    private int componentPriceMotherboard;
+    private long componentPriceMotherboard;
 
     @Column(name = "component_price_ram")
-    private int componentPriceRam;
+    private long componentPriceRam;
 
     @Column(name = "component_price_gpu")
-    private int componentPriceGpu;
+    private long componentPriceGpu;
 
     @Column(name = "component_price_cooler")
-    private int componentPriceCooler;
+    private long componentPriceCooler;
 
     @Column(name = "component_price_cabinet")
-    private int componentPriceCabinet;
+    private long componentPriceCabinet;
 
     @Column(name = "component_price_psu")
-    private int componentPricePsu;
+    private long componentPricePsu;
 
     @Column(name = "component_price_storage")
-    private int componentPriceStorage;
-
-    @Column(name = "assembly_fee")
-    private int assemblyFee;
-
-    @Column(name = "build_price_inr")
-    private int buildPriceInr;
+    private long componentPriceStorage;
 
     public PCBuild() {}
 
-    // Bạn dùng IDE (Alt + Insert) generate đầy đủ Getter & Setter cho tất cả các field trên
+    // Getters
+    public String getBuildId() { return buildId; }
+    public String getUseCase() { return useCase; }
+    public long getBuildPriceVnd() { return buildPriceVnd; }
+    public long getAssemblyFeeVnd() { return Math.round((assemblyFee * 300.0) / 10000.0) * 10000L; }
+    public String getCpuBrand() { return cpuBrand; }
+    public String getCpuModel() { return cpuModel; }
+    public int getCpuCores() { return cpuCores; }
+    public int getCpuThreads() { return cpuThreads; }
+    public String getGpuBrand() { return gpuBrand; }
+    public String getGpuModel() { return gpuModel; }
+    public String getMotherboardBrand() { return motherboardBrand; }
+    public String getMotherboardChipset() { return motherboardChipset; }
+    public String getMotherboardModel() { return motherboardModel; }
+    public String getRamBrand() { return ramBrand; }
+    public String getRamType() { return ramType; }
+    public int getRamSizeGb() { return ramSizeGb; }
+    public int getRamSpeedMhz() { return ramSpeedMhz; }
+    public String getStorageType() { return storageType; }
+    public int getStorageCapacityGb() { return storageCapacityGb; }
+    public String getPsuBrand() { return psuBrand; }
+    public int getPsuWattage() { return psuWattage; }
+    public String getCoolerBrand() { return coolerBrand; }
+    public String getCoolerType() { return coolerType; }
+    public String getCabinetBrand() { return cabinetBrand; }
+    public String getCabinetType() { return cabinetType; }
 }

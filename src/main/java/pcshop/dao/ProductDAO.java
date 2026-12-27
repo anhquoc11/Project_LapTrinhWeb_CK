@@ -166,17 +166,10 @@ public class ProductDAO {
         EntityManager em = DBUtil.getEntityManager();
         try {
             List<PCComponent> components = em.createQuery(
-                            "SELECT c FROM PCComponent c WHERE c.isActive = true ORDER BY c.componentType ASC, c.id DESC",
+                            "SELECT DISTINCT c FROM PCComponent c LEFT JOIN FETCH c.variants " +
+                                    "WHERE c.isActive = true ORDER BY c.componentType ASC, c.id DESC",
                             PCComponent.class)
                     .getResultList();
-            for (PCComponent c : components) {
-                if (c.getCategory() != null) {
-                    c.getCategory().getName();
-                }
-                for (ProductVariant v : c.getVariants()) {
-                    v.getProductImages().size();
-                }
-            }
             return components;
         } finally {
             em.close();
