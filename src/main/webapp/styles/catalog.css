@@ -19,6 +19,10 @@ body {
     align-items: start;
 }
 
+.catalog-layout > section {
+    min-width: 0;
+}
+
 /* Sidebar bộ lọc */
 .filter-sidebar {
     background: #ffffff;
@@ -218,6 +222,7 @@ body {
 .pagination {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 6px;
     margin-top: 22px;
 }

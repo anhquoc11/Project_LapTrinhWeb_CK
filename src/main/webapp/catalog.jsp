@@ -123,8 +123,19 @@
 
             <!-- Phân trang -->
             <c:if test="${totalPages > 1}">
+                <c:set var="startPage" value="${currentPage - 2 > 1 ? currentPage - 2 : 1}" />
+                <c:set var="endPage" value="${currentPage + 2 < totalPages ? currentPage + 2 : totalPages}" />
                 <nav class="pagination" aria-label="Phân trang">
-                    <c:forEach begin="1" end="${totalPages}" var="i">
+                    <c:if test="${currentPage > 1}">
+                        <a href="${pageContext.request.contextPath}/catalog?page=${currentPage - 1}&category=${selectedCategory}&keyword=${keyword}&type=${selectedType}&minPrice=${minPrice}&maxPrice=${maxPrice}&sort=${selectedSort}">&laquo; Trước</a>
+                    </c:if>
+
+                    <c:if test="${startPage > 1}">
+                        <a href="${pageContext.request.contextPath}/catalog?page=1&category=${selectedCategory}&keyword=${keyword}&type=${selectedType}&minPrice=${minPrice}&maxPrice=${maxPrice}&sort=${selectedSort}">1</a>
+                        <c:if test="${startPage > 2}"><span>...</span></c:if>
+                    </c:if>
+
+                    <c:forEach begin="${startPage}" end="${endPage}" var="i">
                         <c:choose>
                             <c:when test="${i == currentPage}">
                                 <span class="active">${i}</span>
@@ -136,6 +147,15 @@
                             </c:otherwise>
                         </c:choose>
                     </c:forEach>
+
+                    <c:if test="${endPage < totalPages}">
+                        <c:if test="${endPage < totalPages - 1}"><span>...</span></c:if>
+                        <a href="${pageContext.request.contextPath}/catalog?page=${totalPages}&category=${selectedCategory}&keyword=${keyword}&type=${selectedType}&minPrice=${minPrice}&maxPrice=${maxPrice}&sort=${selectedSort}">${totalPages}</a>
+                    </c:if>
+
+                    <c:if test="${currentPage < totalPages}">
+                        <a href="${pageContext.request.contextPath}/catalog?page=${currentPage + 1}&category=${selectedCategory}&keyword=${keyword}&type=${selectedType}&minPrice=${minPrice}&maxPrice=${maxPrice}&sort=${selectedSort}">Sau &raquo;</a>
+                    </c:if>
                 </nav>
             </c:if>
         </section>

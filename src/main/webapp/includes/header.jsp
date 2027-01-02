@@ -8,7 +8,7 @@
     <title><c:out value="${empty pageTitle ? 'PCShop - Linh kiện máy tính & Build PC' : pageTitle}"/></title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/main.css?v=2">
     <c:if test="${not empty extraCss}">
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/${extraCss}?v=2">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/${extraCss}?v=3">
     </c:if>
 </head>
 <body>
