@@ -136,7 +136,7 @@ public class AdminServlet extends HttpServlet {
             throws ServletException, IOException {
         req.setAttribute("vouchers", voucherDAO.findAll());
         req.setAttribute("ranks", RankCustomer.values());
-        req.setAttribute("products", productDAO.findAll());
+        req.setAttribute("products", productDAO.findAllBasic());
         int editVoucherId = parseInt(req.getParameter("editVoucherId"), 0);
         if (editVoucherId > 0) {
             req.setAttribute("editVoucher", voucherDAO.findById(editVoucherId));

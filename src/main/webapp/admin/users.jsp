@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Người dùng - PC Shop</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/admin.css">
+    <link rel="stylesheet" href="/PCShop/styles/admin.css">
 </head>
 
 <body>
@@ -66,7 +66,7 @@
                                             </c:choose>
                                         </td>
                                         <td>
-                                            <form action="${pageContext.request.contextPath}/admin/users" method="POST">
+                                            <form action="/PCShop/admin/users" method="POST">
                                                 <input type="hidden" name="action" value="toggleUserActive">
                                                 <input type="hidden" name="userId" value="${u.id}">
 

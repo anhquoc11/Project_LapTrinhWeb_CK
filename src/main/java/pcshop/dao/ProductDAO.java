@@ -141,21 +141,34 @@ public class ProductDAO {
         }
     }
 
+    public List<Product> findAllBasic() {
+        EntityManager em = DBUtil.getEntityManager();
+        try {
+            return em.createQuery(
+                            "SELECT p FROM Product p WHERE p.isActive = true ORDER BY p.id DESC",
+                            Product.class)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
     public List<Product> findAll() {
         EntityManager em = DBUtil.getEntityManager();
         try {
             List<Product> products = em.createQuery(
-                            "SELECT p FROM Product p WHERE p.isActive = true ORDER BY p.id DESC",
+                            "SELECT DISTINCT p FROM Product p " +
+                            "LEFT JOIN FETCH p.category " +
+                            "LEFT JOIN FETCH p.variants " +
+                            "WHERE p.isActive = true ORDER BY p.id DESC",
                             Product.class)
                     .getResultList();
-            for (Product p : products) {
-                if (p.getCategory() != null) {
-                    p.getCategory().getName();
-                }
-                for (ProductVariant v : p.getVariants()) {
-                    v.getProductImages().size();
-                }
-            }
+            em.createQuery(
+                            "SELECT DISTINCT v FROM ProductVariant v " +
+                            "LEFT JOIN FETCH v.productImages " +
+                            "WHERE v.product.isActive = true",
+                            ProductVariant.class)
+                    .getResultList();
             return products;
         } finally {
             em.close();

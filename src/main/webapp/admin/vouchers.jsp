@@ -1,4 +1,3 @@
-
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -8,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Voucher - PC Shop</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/admin.css">
+    <link rel="stylesheet" href="/PCShop/styles/admin.css">
 </head>
 <body>
 <div class="admin-wrapper">
@@ -27,7 +26,7 @@
         <c:if test="${not empty editVoucher}">
             <section class="card-box" style="border: 2px solid #2563eb;">
                 <h2>Chỉnh sửa Voucher #${editVoucher.id} — <c:out value="${editVoucher.code}" /> (${editVoucher.voucherType})</h2>
-                <form action="${pageContext.request.contextPath}/admin/vouchers" method="POST">
+                <form action="/PCShop/admin/vouchers" method="POST">
                     <input type="hidden" name="action" value="updateVoucher">
                     <input type="hidden" name="voucherId" value="${editVoucher.id}">
 
