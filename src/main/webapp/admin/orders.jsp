@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Đơn hàng - PC Shop</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/admin.css">
+    <link rel="stylesheet" href="/PCShop/styles/admin.css">
 </head>
 
 <body>
@@ -65,7 +65,7 @@
                                         <td><c:out value="${o.note}" /></td>
                                         <td><span class="badge">${o.status}</span></td>
                                         <td>
-                                            <form action="${pageContext.request.contextPath}/admin/orders" method="POST">
+                                            <form action="/PCShop/admin/orders" method="POST">
                                                 <input type="hidden" name="action" value="updateOrderStatus">
                                                 <input type="hidden" name="orderId" value="${o.id}">
 

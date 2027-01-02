@@ -194,9 +194,9 @@ public class AuthServlet extends HttpServlet {
     private void redirectByRole(User user, HttpServletRequest req, HttpServletResponse resp)
             throws IOException {
         if (user instanceof Admin) {
-            resp.sendRedirect(req.getContextPath() + "/admin/dashboard");
+            resp.sendRedirect("/PCShop/admin/dashboard");
         } else {
-            resp.sendRedirect(req.getContextPath() + "/index.jsp");
+            resp.sendRedirect("/PCShop/index.jsp");
         }
     }
 }

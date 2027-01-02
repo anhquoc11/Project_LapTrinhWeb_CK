@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản lý Danh mục - PC Shop</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/admin.css">
+    <link rel="stylesheet" href="/PCShop/styles/admin.css">
 </head>
 
 <body>
@@ -27,7 +27,7 @@
             <section class="card-box">
                 <h2>${not empty editCategory ? 'Cập nhật danh mục' : 'Thêm danh mục mới'}</h2>
 
-                <form action="${pageContext.request.contextPath}/admin/categories" method="POST">
+                <form action="/PCShop/admin/categories" method="POST">
                     <input type="hidden" name="action" value="saveCategory">
 
                     <c:if test="${not empty editCategory}">
@@ -51,7 +51,7 @@
                     </button>
 
                     <c:if test="${not empty editCategory}">
-                        <a href="${pageContext.request.contextPath}/admin/categories" class="btn btn-outline">Hủy</a>
+                        <a href="/PCShop/admin/categories" class="btn btn-outline">Hủy</a>
                     </c:if>
                 </form>
             </section>
@@ -84,10 +84,10 @@
                                         <td><c:out value="${cat.name}" /></td>
                                         <td><c:out value="${cat.description}" /></td>
                                         <td>
-                                            <a href="${pageContext.request.contextPath}/admin/categories?editId=${cat.id}"
+                                            <a href="/PCShop/admin/categories?editId=${cat.id}"
                                                class="btn btn-outline btn-sm">Sửa</a>
 
-                                            <form action="${pageContext.request.contextPath}/admin/categories"
+                                            <form action="/PCShop/admin/categories"
                                                   method="POST"
                                                   onsubmit="return confirm('Xóa danh mục này?');">
                                                 <input type="hidden" name="action" value="deleteCategory">

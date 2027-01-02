@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - PC Shop</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/styles/admin.css">
+    <link rel="stylesheet" href="/PCShop/styles/admin.css">
 </head>
 
 <body>
@@ -28,32 +28,26 @@
                         <fmt:formatNumber value="${totalRevenue}" type="currency" currencyCode="VND" />
                     </p>
                 </article>
-
                 <article>
                     <h3>Tổng đơn hàng</h3>
                     <p>${totalOrders}</p>
                 </article>
-
                 <article>
                     <h3>Đơn chờ xử lý</h3>
                     <p>${pendingOrders}</p>
                 </article>
-
                 <article>
                     <h3>Sản phẩm</h3>
                     <p>${totalProducts}</p>
                 </article>
-
                 <article>
                     <h3>Danh mục</h3>
                     <p>${totalCategories}</p>
                 </article>
-
                 <article>
                     <h3>Người dùng</h3>
                     <p>${totalUsers}</p>
                 </article>
-
                 <article>
                     <h3>Voucher</h3>
                     <p>${totalVouchers}</p>

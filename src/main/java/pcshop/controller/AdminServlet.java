@@ -37,7 +37,6 @@ public class AdminServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        moveFlashError(req);
         String path = req.getServletPath();
         switch (path) {
             case "/admin/categories" -> showCategories(req, resp);
@@ -56,7 +55,7 @@ public class AdminServlet extends HttpServlet {
         req.setCharacterEncoding("UTF-8");
         String action = req.getParameter("action");
         if (action == null) {
-            resp.sendRedirect(req.getContextPath() + "/admin/dashboard");
+            resp.sendRedirect("/PCShop/admin/dashboard");
             return;
         }
 
@@ -162,17 +161,19 @@ public class AdminServlet extends HttpServlet {
                 categoryDAO.save(new Category(name.trim(), description));
             }
         }
-        resp.sendRedirect(req.getContextPath() + "/admin/categories");
+        resp.sendRedirect("/PCShop/admin/categories");
     }
 
-    private void handleDeleteCategory(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    private void handleDeleteCategory(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         int id = parseInt(req.getParameter("id"), 0);
         if (id > 0) {
             if (categoryDAO.countProductsInCategory(id) > 0) {
-                setFlashError(req, "Không thể xóa danh mục đang chứa sản phẩm. Hãy chuyển hoặc xóa sản phẩm trước.");
-            } else {
-                categoryDAO.delete(id);
+                req.setAttribute("errorMsg", "Không thể xóa danh mục đang chứa sản phẩm. Hãy chuyển hoặc xóa sản phẩm trước.");
+                showCategories(req, resp);
+                return;
             }
+            categoryDAO.delete(id);
         }
         resp.sendRedirect(req.getContextPath() + "/admin/categories");
     }
@@ -210,8 +211,8 @@ public class AdminServlet extends HttpServlet {
 
         String sku = req.getParameter("sku");
         if (sku == null || sku.isBlank() || productDAO.existsBySku(sku, null)) {
-            setFlashError(req, "SKU không hợp lệ hoặc đã tồn tại: " + sku);
-            resp.sendRedirect(req.getContextPath() + "/admin/products");
+            req.setAttribute("errorMsg", "SKU không hợp lệ hoặc đã tồn tại: " + sku);
+            showProducts(req, resp);
             return;
         }
 
@@ -266,8 +267,8 @@ public class AdminServlet extends HttpServlet {
         int productId = parseInt(req.getParameter("productId"), 0);
         String sku = req.getParameter("sku");
         if (sku == null || sku.isBlank() || productDAO.existsBySku(sku, null)) {
-            setFlashError(req, "SKU không hợp lệ hoặc đã tồn tại: " + sku);
-            resp.sendRedirect(req.getContextPath() + "/admin/products");
+            req.setAttribute("errorMsg", "SKU không hợp lệ hoặc đã tồn tại: " + sku);
+            showProducts(req, resp);
             return;
         }
 
@@ -293,8 +294,9 @@ public class AdminServlet extends HttpServlet {
         int variantId = parseInt(req.getParameter("variantId"), 0);
         String sku = req.getParameter("sku");
         if (sku == null || sku.isBlank() || productDAO.existsBySku(sku, variantId)) {
-            setFlashError(req, "SKU không hợp lệ hoặc bị trùng với biến thể khác: " + sku);
-            resp.sendRedirect(req.getContextPath() + "/admin/products?editVariantId=" + variantId);
+            req.setAttribute("errorMsg", "SKU không hợp lệ hoặc bị trùng với biến thể khác: " + sku);
+            req.setAttribute("editVariant", productDAO.findVariantById(variantId));
+            showProducts(req, resp);
             return;
         }
 
@@ -362,27 +364,31 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect(req.getContextPath() + "/admin/products");
     }
 
-    private void handleUpdateOrderStatus(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    private void handleUpdateOrderStatus(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         int orderId = parseInt(req.getParameter("orderId"), 0);
         String statusStr = req.getParameter("status");
         if (orderId > 0 && statusStr != null) {
             try {
                 orderDAO.updateStatus(orderId, OrderStatus.valueOf(statusStr));
             } catch (IllegalStateException e) {
-                setFlashError(req, e.getMessage());
+                req.setAttribute("errorMsg", e.getMessage());
+                showOrders(req, resp);
+                return;
             } catch (IllegalArgumentException ignored) {
             }
         }
-        resp.sendRedirect(req.getContextPath() + "/admin/orders");
+        resp.sendRedirect("/PCShop/admin/orders");
     }
 
-    private void handleToggleUserActive(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    private void handleToggleUserActive(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         int userId = parseInt(req.getParameter("userId"), 0);
         HttpSession session = req.getSession(false);
         User currentUser = (session != null) ? (User) session.getAttribute("user") : null;
         if (currentUser != null && currentUser.getId() == userId) {
-            setFlashError(req, "Không thể tự khóa tài khoản Admin đang đăng nhập!");
-            resp.sendRedirect(req.getContextPath() + "/admin/users");
+            req.setAttribute("errorMsg", "Không thể tự khóa tài khoản Admin đang đăng nhập!");
+            showUsers(req, resp);
             return;
         }
         if (userId > 0) {
@@ -391,7 +397,8 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect(req.getContextPath() + "/admin/users");
     }
 
-    private void handleAddVoucher(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    private void handleAddVoucher(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         String voucherType = req.getParameter("voucherType");
         Voucher voucher;
 
@@ -432,24 +439,24 @@ public class AdminServlet extends HttpServlet {
 
         String code = req.getParameter("code");
         if (code == null || code.isBlank() || voucherDAO.existsByCode(code, null)) {
-            setFlashError(req, "Mã voucher không hợp lệ hoặc đã tồn tại: " + code);
-            resp.sendRedirect(req.getContextPath() + "/admin/vouchers");
+            req.setAttribute("errorMsg", "Mã voucher không hợp lệ hoặc đã tồn tại: " + code);
+            showVouchers(req, resp);
             return;
         }
 
         Date startDate = parseDate(req.getParameter("startDate"));
         Date endDate = parseDate(req.getParameter("endDate"));
         if (startDate == null || endDate == null || !endDate.after(startDate)) {
-            setFlashError(req, "Ngày kết thúc phải lớn hơn ngày bắt đầu!");
-            resp.sendRedirect(req.getContextPath() + "/admin/vouchers");
+            req.setAttribute("errorMsg", "Ngày kết thúc phải lớn hơn ngày bắt đầu!");
+            showVouchers(req, resp);
             return;
         }
 
         String discountType = "FIXED".equals(req.getParameter("discountType")) ? "FIXED" : "PERCENT";
         double discount = parseDouble(req.getParameter("discount"), 0);
         if (discount <= 0 || ("PERCENT".equals(discountType) && discount > 100)) {
-            setFlashError(req, "Mức giảm phải > 0" + ("PERCENT".equals(discountType) ? " và <= 100%" : "") + "!");
-            resp.sendRedirect(req.getContextPath() + "/admin/vouchers");
+            req.setAttribute("errorMsg", "Mức giảm phải > 0" + ("PERCENT".equals(discountType) ? " và <= 100%" : "") + "!");
+            showVouchers(req, resp);
             return;
         }
 
@@ -479,7 +486,8 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect(req.getContextPath() + "/admin/vouchers");
     }
 
-    private void handleUpdateVoucher(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    private void handleUpdateVoucher(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         int voucherId = parseInt(req.getParameter("voucherId"), 0);
         Voucher voucher = voucherDAO.findById(voucherId);
         if (voucher == null) {
@@ -489,24 +497,27 @@ public class AdminServlet extends HttpServlet {
 
         String code = req.getParameter("code");
         if (code == null || code.isBlank() || voucherDAO.existsByCode(code, voucherId)) {
-            setFlashError(req, "Mã voucher không hợp lệ hoặc bị trùng: " + code);
-            resp.sendRedirect(req.getContextPath() + "/admin/vouchers?editVoucherId=" + voucherId);
+            req.setAttribute("errorMsg", "Mã voucher không hợp lệ hoặc bị trùng: " + code);
+            req.setAttribute("editVoucher", voucher);
+            showVouchers(req, resp);
             return;
         }
 
         Date startDate = parseDate(req.getParameter("startDate"));
         Date endDate = parseDate(req.getParameter("endDate"));
         if (startDate == null || endDate == null || !endDate.after(startDate)) {
-            setFlashError(req, "Ngày kết thúc phải lớn hơn ngày bắt đầu!");
-            resp.sendRedirect(req.getContextPath() + "/admin/vouchers?editVoucherId=" + voucherId);
+            req.setAttribute("errorMsg", "Ngày kết thúc phải lớn hơn ngày bắt đầu!");
+            req.setAttribute("editVoucher", voucher);
+            showVouchers(req, resp);
             return;
         }
 
         String discountType = "FIXED".equals(req.getParameter("discountType")) ? "FIXED" : "PERCENT";
         double discount = parseDouble(req.getParameter("discount"), 0);
         if (discount <= 0 || ("PERCENT".equals(discountType) && discount > 100)) {
-            setFlashError(req, "Mức giảm phải > 0" + ("PERCENT".equals(discountType) ? " và <= 100%" : "") + "!");
-            resp.sendRedirect(req.getContextPath() + "/admin/vouchers?editVoucherId=" + voucherId);
+            req.setAttribute("errorMsg", "Mức giảm phải > 0" + ("PERCENT".equals(discountType) ? " và <= 100%" : "") + "!");
+            req.setAttribute("editVoucher", voucher);
+            showVouchers(req, resp);
             return;
         }
 
@@ -579,21 +590,6 @@ public class AdminServlet extends HttpServlet {
             voucherDAO.delete(voucherId);
         }
         resp.sendRedirect(req.getContextPath() + "/admin/vouchers");
-    }
-
-    private void setFlashError(HttpServletRequest req, String msg) {
-        req.getSession(true).setAttribute("flashError", msg);
-    }
-
-    private void moveFlashError(HttpServletRequest req) {
-        HttpSession session = req.getSession(false);
-        if (session != null) {
-            Object err = session.getAttribute("flashError");
-            if (err != null) {
-                req.setAttribute("errorMsg", err.toString());
-                session.removeAttribute("flashError");
-            }
-        }
     }
 
     private int parseInt(String value, int defaultVal) {

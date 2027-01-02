@@ -2,17 +2,17 @@
 <nav class="admin-sidebar">
     <h2>PC Shop Admin</h2>
     <hr>
-    <a href="${pageContext.request.contextPath}/admin/dashboard"
+    <a href="/PCShop/admin/dashboard"
        class="${param.active == 'dashboard' ? 'active' : ''}">Dashboard</a>
-    <a href="${pageContext.request.contextPath}/admin/categories"
+    <a href="/PCShop/admin/categories"
        class="${param.active == 'categories' ? 'active' : ''}">Danh mục</a>
-    <a href="${pageContext.request.contextPath}/admin/products"
+    <a href="/PCShop/admin/products"
        class="${param.active == 'products' ? 'active' : ''}">Sản phẩm</a>
-    <a href="${pageContext.request.contextPath}/admin/orders"
+    <a href="/PCShop/admin/orders"
        class="${param.active == 'orders' ? 'active' : ''}">Đơn hàng</a>
-    <a href="${pageContext.request.contextPath}/admin/users"
+    <a href="/PCShop/admin/users"
        class="${param.active == 'users' ? 'active' : ''}">Người dùng</a>
-    <a href="${pageContext.request.contextPath}/admin/vouchers"
+    <a href="/PCShop/admin/vouchers"
        class="${param.active == 'vouchers' ? 'active' : ''}">Voucher</a>
-    <a href="${pageContext.request.contextPath}/logout" class="back-link">Đăng xuất</a>
+    <a href="/PCShop/logout" class="back-link">Đăng xuất</a>
 </nav>
